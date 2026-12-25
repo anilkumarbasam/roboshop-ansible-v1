@@ -1,15 +1,11 @@
 - name: create ec2 instances and r53 records
   hosts: localhost
   connection: local
-  gather_facts: false
-  
   vars: 
     instances: ["mongodb", "redis", "mysql", "rabbitmq"]
     action: create
     domain_name: basamanil.shop
     ami_id: ami-0055977a6e828a4f4
-    subnet_id: subnet-xxxxxxxxxxxxxxxxx
-
   tasks:
   - name: create ec2 instances
     amazon.aws.ec2_instance:
@@ -19,8 +15,6 @@
       security_groups: 
       - roboshop-common
       - "roboshop-{{ item }}"
-      vpc_subnet_id: "{{ subnet_id }}"
       region: us-east-1
-      state: present
-    loop: "{{ instances }}"
+    loop: "{{ instance }}"
     when: action == "create"
