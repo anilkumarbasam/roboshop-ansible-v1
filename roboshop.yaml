@@ -14,14 +14,7 @@
       instance_type: t3.micro
       security_groups: 
       - roboshop-common
-      - for component in mongodb redis mysql rabbitmq
-        do
-          aws ec2 create-security-group \
-            --group-name "roboshop-$component" \
-            --description "Roboshop $component security group" \
-            --vpc-id vpc-09f28af1aa04ecdce \
-            --region us-east-1
-        done
+      - "roboshop-{{ item }}"
       region: us-east-1
     loop: "{{ instances }}"
     when: action == "create"
