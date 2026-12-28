@@ -9,5 +9,20 @@
     package: 
       name: redis
       state: present
-      
+  - name: allow remote connections
+    replace:
+      path: /etc/redis/redis.conf
+      redexp: '127.0.0.1'
+      replace: '0.0.0.0'
+  - name: disable protected mode 
+    lineinfile:
+      path: /etc/ssh/sshd_config
+      regexp: '^#?protected-mode yes'
+      line: 'protected-mode no'
+
+  - name: enable and start redis
+      service:
+        name: redis
+        state: restarted
+        enabled: yes
 
