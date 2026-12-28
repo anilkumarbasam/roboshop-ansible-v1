@@ -35,3 +35,12 @@
       value: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
     when: action == "create"
+    
+  - name: delete ec2 instances
+    amazon.aws.ec2_instance:
+      state: absent
+      name: "roboshop-{{ item }}"
+      region: us-east-1
+      wait: false
+    loop: "{{ instances }}"
+    when: action == "delete"
