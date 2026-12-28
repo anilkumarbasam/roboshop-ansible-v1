@@ -23,3 +23,10 @@
   - name: print ec2 creation output   
     debug:
       msg: "{{ ec2_output }}"
+
+  #- name: create R53 record
+   # amazon.aws.route53:
+    #  state: present
+     # zone: "{{ domain_name }}"
+      #record: new.foo.com
+    #loop: "{{ ec2_output.results }}"
