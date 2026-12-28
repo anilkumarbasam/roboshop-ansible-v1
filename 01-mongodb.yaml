@@ -2,13 +2,13 @@
   hosts: mongodb
   become: yes
   tasks:
-  - name: copy mongo repo
-    copy:
-      src: mongo.repo
-      dest: /etc/yum.repos.d/mongo.repo
-  
-  - name: test the inventory variable
-    debug: 
-      msg: "{{ app_name }}"
+    - name: test the inventory variable
+      ansible.builtin.debug:
+        msg: "{{ app_name }}"
+
+    - name: copy mongo repo
+      ansible.builtin.copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
   
   
