@@ -21,7 +21,7 @@
       line: 'protected-mode no'
 
   - name: enable and start redis
-      service:
+    service:
         name: redis
         state: restarted
         enabled: yes
