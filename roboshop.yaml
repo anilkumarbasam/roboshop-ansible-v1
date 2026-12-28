@@ -30,7 +30,7 @@
       zone: "{{ domain_name }}"
       record: "{{ item.item }}.{{ domain_name }}" #mongodb.basamanil.shop
       type: A
-      tt1: 1
+      ttl: 1
       overwrite: true
       value: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
