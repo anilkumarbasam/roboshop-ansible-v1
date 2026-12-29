@@ -20,7 +20,8 @@
       home: /app 
       system: true
       shell: /sbin/nologin
-    - name: remove existing app directory
+
+  - name: remove existing app directory
     file: 
       path: /app
       state: absent
