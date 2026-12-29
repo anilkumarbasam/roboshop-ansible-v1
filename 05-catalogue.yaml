@@ -46,4 +46,13 @@
       src: /tmp/catalogue.zip
       dest: /app
       remote_src: yes
+  
+  - name: install dependencies
+    community.general.npm:
+      path: /app
+
+  - name: copy catalogue service
+    template:
+      src: catalogue.service.j2    
+
      
