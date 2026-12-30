@@ -6,6 +6,4 @@
     command: dnf module enable maven:3.9 -y 
   
   - name: install maven and java25
-    dnf:
-      name:
-      command: dnf install maven java-25-openjdk-devel -y
+    command: dnf install maven java-25-openjdk-devel -y
