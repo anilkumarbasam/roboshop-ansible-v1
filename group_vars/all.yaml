@@ -5,6 +5,7 @@ mongodb_host: mongodb.basamanil.shop
 redis_host: redis.basamanil.shop
 user_host: user.basamanil.shop
 mysql_host: mysql.basamanil.shop
+catalogue_host: catalogue.basamanil.shop
 rabbitmq_host: rabbitmq.basamanil.shop
 cart_host: cart.basamanil.shop
 shipping_host: shipping.basamanil.shop
