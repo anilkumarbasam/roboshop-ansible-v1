@@ -8,6 +8,4 @@
   - name: install maven and java25
     dnf:
       name:
-      - maven
-      - java-25-openjdk-deve1
-      state: present
+      command: dnf install maven java-25-openjdk-devel -y
