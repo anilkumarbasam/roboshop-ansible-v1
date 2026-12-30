@@ -4,3 +4,8 @@ mysql_root_password: Roboshop@1
 mongodb_host: mongodb.basamanil.shop
 redis_host: redis.basamanil.shop
 user_host: user.basamanil.shop
+mysql_host: mysql.basamanil.shop
+rabbitmq_host: rabbitmq.basamanil.shop
+cart_host: cart.basamanil.shop
+shipping_host: shipping.basamanil.shop
+payment_host: payment.basamanil.shop
