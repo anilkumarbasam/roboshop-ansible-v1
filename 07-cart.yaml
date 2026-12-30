@@ -13,9 +13,8 @@
       name: nodejs
       state: present
   
-  - name: create roboshop system cart
-    ansible.builtin.cart:
-    cart: 
+  - name: create roboshop system user
+    user: 
       name: roboshop
       create_home: false
       home: /app 
