@@ -11,5 +11,3 @@
       - maven
       - java-25-openjdk-deve1
       state: present
-
-  # - name: 
