@@ -67,7 +67,7 @@
 
   - name: print mvn version without JAVA_HOME
     debug:
-      msg: "{{ mvn_default.stdout.lines }}"
+      msg: "{{ mvn_default.stdout_lines }}"
 
   - name: build shipping
     command: mvn clean package
