@@ -59,13 +59,23 @@
       dest: /app
       remote_src: yes
 
-  - name: install dependencies
+  - name: mvn version without JAVA_HOME
+    command: mvn --version
+    args:
+      chdir: /app
+    register: mvn_default
+
+  - name: print mvn version without JAVA_HOME
+    debug:
+      msg: "{{ mvn_default.stdout.lines }}"
+
+  - name: build shipping
     command: mvn clean package
     args:
       chdir: /app
-    environment: 
-      JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
-      MAVEN_OPTS: "-Djdk.tls.namedGroups=\"secp256r1,secp384r1\""
+    # environment: 
+    #  JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
+    #  MAVEN_OPTS: "-Djdk.tls.namedGroups=\"secp256r1,secp384r1\""
 
   
 
