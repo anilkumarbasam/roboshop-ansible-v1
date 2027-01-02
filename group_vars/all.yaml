@@ -12,3 +12,5 @@ shipping_host: shipping.basamanil.shop
 payment_host: payment.basamanil.shop
 shipping_db_user: shipping
 shipping_db_password: RoboShop@1
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123
