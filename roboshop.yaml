@@ -2,7 +2,7 @@
   hosts: localhost
   connection: local
   vars: 
-    instances: ["mongodb", "redis", "mysql", "rabbitmq"]
+    instances: ["mongodb", "redis", "mysql", "rabbitmq", "user", "cart", "shipping", "payment", "frontend"]
     action: create
     domain_name: basamanil.shop
     ami_id: ami-0055977a6e828a4f4
@@ -35,8 +35,21 @@
       value: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
     when: action == "create"
+
   
-  - name: create R53 record
+  - name: create R53 record for frontend
+    amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}" #basamanil.shop points to frontend public ip
+      type: A
+      ttl: 1
+      overwrite: true
+      value: "{{ item.instances[0].public_ip_address }}"
+    loop: "{{ ec2_output.results }}"
+    when: action == "create" and item.item == "frontend"
+  
+  - name: delete R53 record
     amazon.aws.route53:
       state: absent
       zone: "{{ domain_name }}"
@@ -45,6 +58,16 @@
       type: A
     loop: "{{ instances }}"
     when: action == "delete"
+
+  - name: delete R53 record for frontend
+    amazon.aws.route53:
+      state: absent
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}" #mongodb.basamanil.shop
+      ttl: 1
+      type: A
+    loop: "{{ instances }}"
+    when: action == "delete" and item.item == "frontend"
 
   - name: delete ec2 instances
     amazon.aws.ec2_instance:
