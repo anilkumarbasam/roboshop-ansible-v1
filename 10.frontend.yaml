@@ -18,10 +18,10 @@
   
   - name: Find all contents inside the directory
     ansible.builtin.find:
-    paths: /usr/share/nginx/html/
-    recurse: true
-    hidden: true
-    file_type: any
+      paths: /usr/share/nginx/html/
+      recurse: true
+      hidden: true
+      file_type: any
     register: directory_contents
 
   - name: print directory content
